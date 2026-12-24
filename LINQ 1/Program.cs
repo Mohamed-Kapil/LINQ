@@ -98,6 +98,18 @@
                 Console.WriteLine($"{p.Category} | {p.ProductName} | {p.UnitPrice}");
             }
             #endregion
+
+            #region Q9 - Beverages Sorted by UnitsInStock Desc
+
+            var beverages = ProductList
+                .Where(p => p.Category == "Beverages")
+                .OrderByDescending(p => p.UnitsInStock);
+
+            foreach (var p in beverages)
+            {
+                Console.WriteLine($"{p.ProductName} - Stock: {p.UnitsInStock}");
+            }
+            #endregion
         }
     }
 }
