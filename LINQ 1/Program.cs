@@ -128,6 +128,21 @@
                 Console.WriteLine($"{order.CustomerID} - {order.OrderDate:yyyy-MM-dd}");
             }
             #endregion
+
+            #region Q11 - Position Number Alongside ProductName
+
+            var productsWithPosition = ProductList
+                .Select((p, index) => new
+                {
+                    Position = index + 1,
+                    Name = p.ProductName
+                });
+
+            foreach (var item in productsWithPosition)
+            {
+                Console.WriteLine($"{item.Position}: {item.Name}");
+            }
+            #endregion
         }
     }
 }
