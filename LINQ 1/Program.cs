@@ -143,6 +143,21 @@
                 Console.WriteLine($"{item.Position}: {item.Name}");
             }
             #endregion
+
+            #region Q12 - Sort Words by Length then Case-Insensitive
+          
+
+            string[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+
+            var sortedWords = Arr
+                .OrderBy(w => w.Length)
+                .ThenBy(w => w, StringComparer.OrdinalIgnoreCase);
+
+            foreach (var word in sortedWords)
+            {
+                Console.WriteLine(word);
+            }
+            #endregion
         }
     }
 }
