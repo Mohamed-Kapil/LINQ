@@ -75,6 +75,18 @@
                 Console.WriteLine($"{item.Name} | {item.Price} | {item.StockStatus}");
             }
             #endregion
+
+            #region Q7 - Product Name with 1-Based Position
+         
+            var numberedProducts = ProductList
+                .Select((p, index) => $"{index + 1}. {p.ProductName}");
+
+            foreach (var item in numberedProducts)
+            {
+                Console.WriteLine(item);
+            }
+
+            #endregion
         }
     }
 }
