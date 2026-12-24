@@ -50,6 +50,16 @@
             }
             #endregion
 
+            #region Q5 - In-Stock Condiments
+          
+            var inStockCondiments = ProductList
+                .Where(p => p.UnitsInStock > 0 && p.Category == "Spices & Condiments");
+
+            foreach (var p in inStockCondiments)
+            {
+                Console.WriteLine($"{p.ProductName} - Stock: {p.UnitsInStock}");
+            }
+            #endregion
         }
     }
 }
