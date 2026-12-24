@@ -2,9 +2,9 @@
  namespace LINQ_1
     {
         internal class Program
+    {
+        static void Main(string[] args)
         {
-            static void Main(string[] args)
-            {
             #region Q1 - Seafood Products
 
             var seafoodProducts = ProductList
@@ -40,7 +40,7 @@
             #endregion
 
             #region Q4 - UnitPrice Between 10 and 30
-           
+
             var midRangeProducts = ProductList
                 .Where(p => p.UnitPrice >= 10 && p.UnitPrice <= 30);
 
@@ -51,7 +51,7 @@
             #endregion
 
             #region Q5 - In-Stock Condiments
-          
+
             var inStockCondiments = ProductList
                 .Where(p => p.UnitsInStock > 0 && p.Category == "Spices & Condiments");
 
@@ -62,7 +62,7 @@
             #endregion
 
             #region Q6 - Anonymous Type (Name, Price, StockStatus)
-           
+
             var productSummary = ProductList.Select(p => new
             {
                 Name = p.ProductName,
@@ -77,7 +77,7 @@
             #endregion
 
             #region Q7 - Product Name with 1-Based Position
-         
+
             var numberedProducts = ProductList
                 .Select((p, index) => $"{index + 1}. {p.ProductName}");
 
@@ -145,7 +145,7 @@
             #endregion
 
             #region Q12 - Sort Words by Length then Case-Insensitive
-          
+
 
             string[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
 
@@ -156,6 +156,21 @@
             foreach (var word in sortedWords)
             {
                 Console.WriteLine(word);
+            }
+            #endregion
+
+            #region Q13 - Reversed Digits with Second Letter 'i'
+
+            string[] digitsArr = { "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" };
+
+            var reversedDigits = digitsArr
+                .Where(d => d.Length > 1 && d[1] == 'i')
+                .Reverse()
+                .ToList();
+
+            foreach (var d in reversedDigits)
+            {
+                Console.WriteLine(d);
             }
             #endregion
         }
