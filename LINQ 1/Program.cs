@@ -60,6 +60,21 @@
                 Console.WriteLine($"{p.ProductName} - Stock: {p.UnitsInStock}");
             }
             #endregion
+
+            #region Q6 - Anonymous Type (Name, Price, StockStatus)
+           
+            var productSummary = ProductList.Select(p => new
+            {
+                Name = p.ProductName,
+                Price = p.UnitPrice,
+                StockStatus = p.UnitsInStock > 0 ? "Available" : "Out of Stock"
+            });
+
+            foreach (var item in productSummary)
+            {
+                Console.WriteLine($"{item.Name} | {item.Price} | {item.StockStatus}");
+            }
+            #endregion
         }
     }
 }
