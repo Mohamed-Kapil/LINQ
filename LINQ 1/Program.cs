@@ -5,9 +5,19 @@
         {
             static void Main(string[] args)
             {
-         
+            #region Q1 - Seafood Products
+
+            var seafoodProducts = ProductList
+                .Where(p => p.Category == "Seafood");
+
+            foreach (var p in seafoodProducts)
+            {
+                Console.WriteLine($"{p.ProductName} - {p.UnitPrice}");
             }
+            #endregion
+
         }
     }
+}
 
   
