@@ -29,8 +29,6 @@
             #endregion
 
             #region Q3 - Sort by UnitPrice Ascending
-            // 3. Sort all products by UnitPrice (ascending).
-            // Print each product's name and price.
 
             var sortedByPrice = ProductList
                 .OrderBy(p => p.UnitPrice);
@@ -40,6 +38,18 @@
                 Console.WriteLine($"{p.ProductName} - {p.UnitPrice}");
             }
             #endregion
+
+            #region Q4 - UnitPrice Between 10 and 30
+           
+            var midRangeProducts = ProductList
+                .Where(p => p.UnitPrice >= 10 && p.UnitPrice <= 30);
+
+            foreach (var p in midRangeProducts)
+            {
+                Console.WriteLine($"{p.ProductName} - {p.UnitPrice}");
+            }
+            #endregion
+
         }
     }
 }
