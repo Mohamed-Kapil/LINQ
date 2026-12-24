@@ -110,6 +110,24 @@
                 Console.WriteLine($"{p.ProductName} - Stock: {p.UnitsInStock}");
             }
             #endregion
+
+            #region Q10 - Orders in 1997 or Later (Query Syntax)
+
+
+            var recentOrders = from c in CustomerList
+                               from o in c.Orders
+                               where o.OrderDate.Year >= 1997
+                               select new
+                               {
+                                   c.CustomerID,
+                                   o.OrderDate
+                               };
+
+            foreach (var order in recentOrders)
+            {
+                Console.WriteLine($"{order.CustomerID} - {order.OrderDate:yyyy-MM-dd}");
+            }
+            #endregion
         }
     }
 }
