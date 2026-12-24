@@ -85,7 +85,18 @@
             {
                 Console.WriteLine(item);
             }
+            #endregion
 
+            #region Q8 - Sort by Category Asc then UnitPrice Desc
+
+            var sortedProducts = ProductList
+                .OrderBy(p => p.Category)
+                .ThenByDescending(p => p.UnitPrice);
+
+            foreach (var p in sortedProducts)
+            {
+                Console.WriteLine($"{p.Category} | {p.ProductName} | {p.UnitPrice}");
+            }
             #endregion
         }
     }
